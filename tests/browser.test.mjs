@@ -9,3 +9,9 @@ for(const [i,args,expected] of [[7,[4,1000],15.542820796981042],[8,[5,4,1000],8.
 for(const [i,args] of [[7,[0,1000]],[8,[4,5,1000]],[9,[6,12,101]],[10,[6,12,-1,95]]])test('geometry/pump reject '+i,()=>assert.throws(()=>calculate(i,args)));
 test('volume conservation',()=>assert.ok(Math.abs(calculate(7,[4,1000])+calculate(8,[5,4,1000])-calculate(7,[5,1000]))<1e-9));
 test('zero efficiency',()=>assert.equal(calculate(9,[6,12,0]),0));
+
+for(const [i,args,expected] of [[11,[171.4,1000],100],[12,[3,16],3*Math.PI/16],[13,[720,231],1],[14,[171.4,1000,2],100/Math.PI],[15,[720,2],231/Math.PI],[16,[100,400],10.5]])test('hydraulics example '+i,()=>assert.ok(Math.abs(calculate(i,args)-expected)<1e-9));
+test('hydraulics zero flow',()=>{assert.equal(calculate(11,[0,1000]),0);assert.equal(calculate(13,[0,1]),0);});
+test('invalid nozzle counts and sizes',()=>{for(const args of [[0,12],[3,0],[1.5,12],[3,12.5]])assert.throws(()=>calculate(12,args));});
+test('invalid denominators',()=>{for(const [i,args] of [[13,[100,0]],[14,[100,100,0]],[15,[100,0]],[16,[100,0]]])assert.throws(()=>calculate(i,args));});
+test('invalid pressure',()=>assert.throws(()=>calculate(11,[100,-1])));

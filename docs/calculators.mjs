@@ -12,6 +12,9 @@ function pumpOutput(d,s,e) {
  if(e>100) throw new Error('Efficiency cannot exceed 100 percent.');
  return 3*Math.PI*d**2/4*s/231*e/100;
 }
+function horsepower(q,p){return number(q)*number(p)/1714;}
+function nozzleArea(n,d){number(n,true);number(d,true);if(!Number.isInteger(n)||!Number.isInteger(d))throw new Error('Nozzle count and size in 32nds must be integers.');return n*Math.PI/4*(d/32)**2;}
+function velocity(q,a){return number(q)*231/(12*60*number(a,true));}
 export const calculators = [
  {name:'Hydrostatic pressure', unit:'psi', formula:'0.052 × MW × TVD', note:'Uniform fluid density; use true vertical depth, not measured depth.', fields:[['Mud weight (ppg)',10],['TVD (ft)',10000]], run:(m,d)=>.052*number(m,true)*number(d)},
  {name:'Equivalent circulating density',unit:'ppg',formula:'MW + ΔP / (0.052 × TVD)',note:'Supply annular friction loss; this does not predict friction. Assumes zero surface backpressure.',fields:[['Mud weight (ppg)',10],['TVD (ft)',10000],['Annular friction loss (psi)',260]],run:(m,d,p)=>number(m,true)+number(p)/(.052*number(d,true))},
@@ -24,6 +27,13 @@ export const calculators = [
  {name:'Pipe metal displacement',unit:'bbl',formula:'π × (OD² − ID²) × L × 12 / (4 × 231 × 42)',note:'Steel volume only; not closed-end or actual trip displacement.',fields:[['Pipe OD (in)',5],['Pipe ID (in)',4],['Length (ft)',1000]],run:(o,i,l)=>area(o,i)*number(l)*12/(231*42)},
  {name:'Triplex pump output',unit:'US gal/stroke',formula:'3 × π × D² × S × η / (4 × 231)',note:'Single-acting triplex pump; η is entered as percent and divided by 100. Estimate only.',fields:[['Liner ID (in)',6],['Stroke length (in)',12],['Volumetric efficiency (%)',95]],run:(d,s,e)=>pumpOutput(d,s,e)},
  {name:'Triplex pump flow',unit:'US gpm',formula:'Pump output × strokes/min',note:'Estimated flow, not a measured flow or equipment limit.',fields:[['Liner ID (in)',6],['Stroke length (in)',12],['Strokes/min',100],['Volumetric efficiency (%)',95]],run:(d,s,n,e)=>pumpOutput(d,s,e)*number(n)}
+,
+ {name:'Hydraulic horsepower',unit:'hp',formula:'Q × ΔP / 1714',note:'Supply the pressure drop of interest; this is hydraulic, not shaft power.',fields:[['Flow (US gpm)',400],['Pressure drop (psi)',1000]],run:(q,p)=>horsepower(q,p)},
+ {name:'Total nozzle flow area',unit:'in²',formula:'N × π × (size / 32)² / 4',note:'Identical circular nozzles only; for mixed sizes, sum areas separately. No sizing recommendation.',fields:[['Number of identical nozzles',3],['Size (32nds of an inch)',12]],run:(n,d)=>nozzleArea(n,d)},
+ {name:'Average nozzle velocity',unit:'ft/s',formula:'231 × Q / (720 × TFA)',note:'Bulk average; assumes all flow passes through the given area. Not individual jet velocity for unequal flows.',fields:[['Flow (US gpm)',400],['Total flow area (in²)',0.33]],run:(q,a)=>velocity(q,a)},
+ {name:'Hydraulic power intensity',unit:'hp/in²',formula:'Bit HHP / (π × D² / 4)',note:'Use supplied bit pressure drop, not total standpipe pressure. No target HSI implied.',fields:[['Flow (US gpm)',400],['Bit pressure drop (psi)',1000],['Bit diameter (in)',8.5]],run:(q,p,d)=>horsepower(q,p)/(Math.PI*number(d,true)**2/4)},
+ {name:'Internal pipe fluid velocity',unit:'ft/s',formula:'231 × Q / (720 × π × ID² / 4)',note:'Full uniform circular bore, bulk mean speed.',fields:[['Flow (US gpm)',400],['Pipe ID (in)',4]],run:(q,d)=>velocity(q,Math.PI*number(d,true)**2/4)},
+ {name:'Theoretical circulation time',unit:'min',formula:'42 × volume / Q',note:'Constant flow and supplied volume; excludes losses, mixing and transport delays. Not a bottoms-up detection prediction.',fields:[['Volume (bbl)',100],['Flow (US gpm)',400]],run:(v,q)=>42*number(v)/number(q,true)}
 
 ];
 export function calculate(index,values) {

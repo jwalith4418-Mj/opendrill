@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.4.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.5.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
@@ -68,6 +68,17 @@ Four additional models use elementary cylindrical geometry and US customary unit
 - Triplex flow: estimated pump output × strokes per minute, in US gpm. Efficiency is user supplied as a percentage from 0 to 100; neither measured flow nor operating limits are predicted.
 
 Example: a hypothetical 6-inch liner, 12-inch stroke and 95% efficiency produces approximately 4.186 US gal/stroke or 418.61 US gpm at 100 strokes/min. This is arithmetic illustration, not a recommended pump setting. Use manufacturer data and independent review for real equipment.
+
+## Hydraulics calculations (v0.5.0)
+
+- Hydraulic horsepower: Q(gpm) × supplied pressure drop(psi) / 1714, in hp.
+- Identical nozzle total flow area: N × π × (size in 32nds / 32)² / 4, in in². For mixed sizes, sum the individual areas separately.
+- Bulk average nozzle velocity: 231 × Q / (720 × TFA), in ft/s; all supplied flow is assumed to pass through the given area.
+- Bit hydraulic power intensity: bit HHP / nominal circular bit face area, in hp/in². Use the supplied bit pressure drop, not standpipe pressure.
+- Internal pipe velocity: same bulk velocity equation with the full circular pipe ID area.
+- Theoretical circulation time: 42 × volume(bbl) / Q(gpm), in minutes, at constant flow.
+
+These models do not predict friction losses, individual unequal jet flow, flow regime, safe operating limits, nozzle selection, pressure transients, or cuttings arrival. No optimization target is implied. See [Drilling Manual: drill bit hydraulics](https://www.drillingmanual.com/drill-bit-pressure-drop-hydraulic-horsepower-impact-force-calculation/) for conventional relationships and the existing drilling engineering references below.
 
 ## References and further reading
 

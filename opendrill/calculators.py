@@ -90,3 +90,39 @@ def triplex_pump_flow(liner_id_in: float, stroke_length_in: float,
                       strokes_per_min: float, efficiency_percent: float = 100) -> float:
     """Estimated US gpm; not a measured flow rate or pump operating limit."""
     return triplex_pump_output(liner_id_in, stroke_length_in, efficiency_percent) * _number(strokes_per_min, 'strokes_per_min')
+
+
+def hydraulic_horsepower(flow_gpm: float, pressure_drop_psi: float) -> float:
+    """Hydraulic power associated with a supplied pressure drop, in hp."""
+    return _number(flow_gpm, 'flow_gpm') * _number(pressure_drop_psi, 'pressure_drop_psi') / 1714
+
+
+def nozzle_total_flow_area(nozzle_count: int, diameter_32nds: int) -> float:
+    """Total area in square inches for identical circular nozzles."""
+    for value, name in ((nozzle_count, 'nozzle_count'), (diameter_32nds, 'diameter_32nds')):
+        _number(value, name, positive=True)
+        if int(value) != value:
+            raise ValueError(name + ' must be an integer')
+    return nozzle_count * pi / 4 * (diameter_32nds / 32)**2
+
+
+def average_nozzle_velocity(flow_gpm: float, total_area_in2: float) -> float:
+    """Bulk average speed in ft/s, assuming all flow crosses the supplied area."""
+    return _number(flow_gpm, 'flow_gpm') * 231 / (12 * 60 * _number(total_area_in2, 'total_area_in2', positive=True))
+
+
+def hydraulic_power_intensity(flow_gpm: float, bit_loss_psi: float, bit_diameter_in: float) -> float:
+    """Bit hydraulic hp per square inch of nominal circular bit face."""
+    diameter = _number(bit_diameter_in, 'bit_diameter_in', positive=True)
+    return hydraulic_horsepower(flow_gpm, bit_loss_psi) / (pi * diameter**2 / 4)
+
+
+def pipe_fluid_velocity(flow_gpm: float, pipe_id_in: float) -> float:
+    """Bulk internal pipe velocity in ft/s for a full circular bore."""
+    diameter = _number(pipe_id_in, 'pipe_id_in', positive=True)
+    return average_nozzle_velocity(flow_gpm, pi * diameter**2 / 4)
+
+
+def theoretical_circulation_time(volume_bbl: float, flow_gpm: float) -> float:
+    """Volume divided by constant flow in minutes, neglecting losses and mixing."""
+    return 42 * _number(volume_bbl, 'volume_bbl') / _number(flow_gpm, 'flow_gpm', positive=True)
