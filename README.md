@@ -147,3 +147,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections, reproducible examples and i
 ## License
 
 MIT. See [LICENSE](LICENSE). Initial prototype prepared with AI assistance; maintainers should independently review the code and calculations before publishing or relying on them.
+
+## Visual academy expansion
+
+Chapters 4, 9, 10 and 11 now include expanded visual instruction. Photographs are externally hosted with source and license attribution; third-party photographs retain their own licenses and are not covered by the project's MIT license. Videos are external links, not hosted or certified courses. Original conceptual animations start paused and respect reduced-motion preferences. More chapter-specific multimedia and detailed derivations remain planned.

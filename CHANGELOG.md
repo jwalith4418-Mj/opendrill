@@ -1,5 +1,10 @@
 # Changelog
 
+## Visual academy expansion (post rc.4)
+
+- Expanded four lessons with real equipment photo references, original animated diagrams, equipment descriptions and external videos. Added media attribution and reduced-motion support.
+
+
 ## 1.0.0-rc.4 — OpenDrill Academy
 
 - 31 learning chapters across four levels, with examples, terminology, knowledge checks, search and local study progress.
