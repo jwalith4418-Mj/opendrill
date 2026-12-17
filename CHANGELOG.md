@@ -1,5 +1,12 @@
 # Changelog
 
+## Historical technical reference mapping
+
+- Mapped 22 IADC manual subject areas to the academy and identified deeper learning objectives.
+- Added original solids-control equipment explanations and a worked classroom mass balance.
+- Documented edition, copyright boundary and need for current technical verification.
+
+
 ## Visual academy expansion (post rc.4)
 
 - Expanded four lessons with real equipment photo references, original animated diagrams, equipment descriptions and external videos. Added media attribution and reduced-motion support.

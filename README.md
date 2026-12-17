@@ -151,3 +151,7 @@ MIT. See [LICENSE](LICENSE). Initial prototype prepared with AI assistance; main
 ## Visual academy expansion
 
 Chapters 4, 9, 10 and 11 now include expanded visual instruction. Photographs are externally hosted with source and license attribution; third-party photographs retain their own licenses and are not covered by the project's MIT license. Videos are external links, not hosted or certified courses. Original conceptual animations start paused and respect reduced-motion preferences. More chapter-specific multimedia and detailed derivations remain planned.
+
+### Historical technical reference map
+
+The academy maps its lessons and planned expansions to the IADC Drilling Manual, 11th edition (2000), chapter letters. This bibliographic reference does not imply endorsement, current compliance or independent validation. The copyrighted manual, images and tables are not included in the repository. New educational material is original; verify current standards and equipment-specific requirements independently.
