@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 1.0.0-rc.3 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 1.0.0-rc.4 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Get started
 
@@ -51,7 +51,11 @@ The calculator homepage supports oilfield and metric (SI-derived practical units
 
 ## Worked calculation reports
 
-Every calculator report explains its purpose, symbols, constants, given inputs, conversions, numerical arithmetic steps, final result and limitations. The worked calculation is cross-checked against the original calculator; intermediate displayed numbers are rounded for readability, not used as rounded inputs. Metric reports show the conversion arithmetic. BHA and DDR reports show aggregate arithmetic and survey reports describe the minimum-curvature method and interval accumulation; the latter does not yet print every tangent-vector intermediate. Independent engineering and print-layout review remain pending.
+Every calculator report explains its purpose, symbols, constants, given inputs, conversions, numerical arithmetic steps, final result and limitations. The worked calculation is cross-checked against the original calculator; intermediate displayed numbers are rounded for readability, not used as rounded inputs. Metric reports show the conversion arithmetic. BHA and DDR reports show aggregate arithmetic and survey reports describe the minimum-curvature method and interval accumulation; survey reports additionally print tangent vectors, trigonometry, dot/cross products and substituted interval arithmetic. Independent engineering and print-layout review remain pending.
+
+## OpenDrill Academy
+
+[Study drilling engineering](https://rajkumar0103.github.io/opendrill/learn.html) through 31 original introductory chapters in four levels: foundations, core engineering, advanced concepts and professional application. Each includes plain-language explanations, engineering context, deeper concepts, a synthetic worked example, terminology and a self-check. Search, level filters and browser-local study checkboxes support navigation. Recommended external readings are listed on the academy page. This is a broad educational foundation, not an exhaustive graduate textbook, operational procedure or accredited curriculum; independent technical review is required.
 
 ## Quick start
 

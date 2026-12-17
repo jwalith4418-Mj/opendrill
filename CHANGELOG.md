@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.4 — OpenDrill Academy
+
+- 31 learning chapters across four levels, with examples, terminology, knowledge checks, search and local study progress.
+- Detailed minimum-curvature survey report arithmetic including tangent vectors and dogleg calculations.
+- Added academic content structure and worked survey regression tests. Independent technical and visual review remain pending.
+
+
 ## 1.0.0-rc.3 — worked calculation reports
 
 - All 22 calculator exports now include worked numerical arithmetic, definitions and assumptions, with explicit metric conversion steps.
