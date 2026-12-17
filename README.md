@@ -163,3 +163,7 @@ Expanded chapters 7, 8 and 23 with an interactive pipe cross-section, original w
 ### First rigsite visit
 
 The first academy chapter introduces drilling through a conceptual onshore rigsite tour with seven equipment areas, 15 role entries, a six-stage drilling overview, fictional shift arithmetic and a 12-stage well lifecycle. It includes attributed photography, a user-controlled circulation animation and external videos curated by Stanford Understand Energy. This is not an actual site layout, access plan, operational procedure or competency course.
+
+### Start from zero
+
+Chapter 1 starts with drilling, its purposes, well anatomy, drilling methods, location, pressure-management concepts and well classifications by purpose and trajectory, before the virtual rigsite tour. Original conceptual figures and a self-check reinforce the distinctions.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Drilling fundamentals before the rigsite tour
+
+- Added an absolute-beginner sequence covering drilling, why wells are drilled, well anatomy, drilling methods, and classifications by purpose and trajectory.
+- Added original well anatomy and trajectory diagrams, examples and self-checks.
+
+
 ## First rigsite learning experience
 
 - Reframed chapter 1 as a virtual first rigsite visit: seven equipment zones, 15 role entries, conceptual drilling cycle, shift example, and well lifecycle.
