@@ -12,6 +12,10 @@ An educational, dependency-free Python toolkit for petroleum engineering student
 
 For local use, clone the repository, enter the project directory and run `python -m pip install .` (Python 3.10+). For the browser interface run `python -m http.server 8000 --directory docs`. Run both `python -m unittest discover -s tests -v` and `node --test tests/*.test.mjs` (Node 22+ and Python on PATH). The parity test invokes Python using the `PYTHON` environment variable if set. No package registry publication or formal engineering approval is claimed.
 
+## 3D virtual rig
+
+[Open the 3D rig](https://rajkumar0103.github.io/opendrill/rig3d.html): orbit a generic, simplified land rig and select equipment to see its role, the matching academy chapter and related calculator. Requires WebGL and loads Three.js from a CDN; it is not to scale and not an equipment or rig-layout reference.
+
 ## Learning workspace
 
 The responsive interface includes shared navigation, a local SVG brand mark, categorized calculators and an introductory [learning centre](https://rajkumar0103.github.io/opendrill/learn.html) covering six foundational topics. It is not a complete curriculum or operational training course. Existing model implementations and report exports are retained. Browser rendering and independent engineering review remain open.

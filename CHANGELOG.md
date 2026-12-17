@@ -1,5 +1,11 @@
 # Changelog
 
+## 3D virtual rig (phase 1)
+
+- Added a physically shaded 3D land rig (Three.js 0.160.1 from CDN, PBR materials, image-based lighting, soft shadows) with orbit, zoom, click-to-select equipment and animated travelling block.
+- Added 11 equipment entries across five systems, each linked to an academy chapter and related calculation, with a list/filter fallback if WebGL is unavailable.
+- Added the "3D virtual rig" navigation entry to every page and tests for catalogue integrity and links. The Python core stays dependency-free; only this page loads Three.js.
+
 ## Petroleum geology visual learning
 
 - Expanded Chapter 2 with rock types, petroleum-system processes, exploration and drilling connections.

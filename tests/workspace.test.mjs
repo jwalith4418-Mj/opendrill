@@ -4,7 +4,7 @@ import {readFileSync,mkdtempSync,writeFileSync,rmSync,existsSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-const pages=['index','bha','ddr','survey','learn'];
+const pages=['index','bha','ddr','survey','rig3d','learn'];
 const read=name=>readFileSync(new URL('../docs/'+name,import.meta.url),'utf8');
 test('all pages share navigation, branding, stylesheet and educational notices',()=>{
  for(const name of pages){const s=read(name+'.html');for(const v of ['class="app-sidebar"','./brand.svg','./workspace.css','id="main"','./learn.html','./bha.html','./ddr.html','./survey.html','aria-current="page"'])assert.ok(s.includes(v),name+': '+v);assert.ok(/educational/i.test(s));assert.equal((s.match(/aria-current="page"/g)||[]).length,1);}
