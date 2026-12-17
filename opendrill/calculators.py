@@ -126,3 +126,51 @@ def pipe_fluid_velocity(flow_gpm: float, pipe_id_in: float) -> float:
 def theoretical_circulation_time(volume_bbl: float, flow_gpm: float) -> float:
     """Volume divided by constant flow in minutes, neglecting losses and mixing."""
     return 42 * _number(volume_bbl, 'volume_bbl') / _number(flow_gpm, 'flow_gpm', positive=True)
+
+
+def buoyancy_factor(mud_density_ppg: float, material_density_ppg: float) -> float:
+    """Ideal buoyancy factor for identical internal and external fluid densities."""
+    mud = _number(mud_density_ppg, 'mud_density_ppg')
+    material = _number(material_density_ppg, 'material_density_ppg', positive=True)
+    if mud > material:
+        raise ValueError('this model requires mud density no greater than material density')
+    return 1 - mud / material
+
+
+def buoyed_string_weight(air_weight_lbf: float, mud_density_ppg: float,
+                         material_density_ppg: float) -> float:
+    """Ideal apparent weight in lbf; input is total weight in air, not unit weight."""
+    return _number(air_weight_lbf, 'air_weight_lbf') * buoyancy_factor(mud_density_ppg, material_density_ppg)
+
+
+def _inclination_components(inclination_deg: float):
+    from math import radians, sin, cos
+    angle = _number(inclination_deg, 'inclination_deg')
+    if angle > 90:
+        raise ValueError('this straight-section model accepts inclinations from 0 to 90 degrees')
+    if angle == 0:
+        return 1.0, 0.0
+    if angle == 90:
+        return 0.0, 1.0
+    return cos(radians(angle)), sin(radians(angle))
+
+
+def axial_weight_component(buoyed_weight_lbf: float, inclination_deg: float) -> float:
+    """Gravity component along a straight section, inclination measured from vertical."""
+    axial, _ = _inclination_components(inclination_deg)
+    return _number(buoyed_weight_lbf, 'buoyed_weight_lbf') * axial
+
+
+def straight_section_drag(buoyed_weight_lbf: float, inclination_deg: float,
+                          friction_coefficient: float) -> float:
+    """Magnitude of ideal sliding drag for gravity-only contact; no simultaneous rotation."""
+    _, normal = _inclination_components(inclination_deg)
+    return (_number(buoyed_weight_lbf, 'buoyed_weight_lbf') * normal *
+            _number(friction_coefficient, 'friction_coefficient'))
+
+
+def rotational_friction_torque(buoyed_weight_lbf: float, inclination_deg: float,
+                               friction_coefficient: float, contact_radius_in: float) -> float:
+    """Ideal torque magnitude in ft*lbf for rotation only; supplied contact radius."""
+    return (straight_section_drag(buoyed_weight_lbf, inclination_deg, friction_coefficient) *
+            _number(contact_radius_in, 'contact_radius_in', positive=True) / 12)

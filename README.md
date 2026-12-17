@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.5.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.6.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
@@ -79,6 +79,20 @@ Example: a hypothetical 6-inch liner, 12-inch stroke and 95% efficiency produces
 - Theoretical circulation time: 42 × volume(bbl) / Q(gpm), in minutes, at constant flow.
 
 These models do not predict friction losses, individual unequal jet flow, flow regime, safe operating limits, nozzle selection, pressure transients, or cuttings arrival. No optimization target is implied. See [Drilling Manual: drill bit hydraulics](https://www.drillingmanual.com/drill-bit-pressure-drop-hydraulic-horsepower-impact-force-calculation/) for conventional relationships and the existing drilling engineering references below.
+
+## Torque and drag fundamentals (v0.6.0)
+
+An idealized straight section at inclination θ from vertical (0–90°), with equal internal and external fluid densities and nonnegative buoyed weight W:
+
+- Buoyancy factor β = 1 − fluid density / material density, both in ppg.
+- Buoyed weight W = total air weight × β, in lbf.
+- Axial weight component = W cos θ, in lbf.
+- Sliding drag magnitude = μ W sin θ, in lbf.
+- Rotational friction torque magnitude = μ W sin θ × contact radius(in) / 12, in ft·lbf.
+
+Friction coefficient μ and contact radius are supplied, not inferred. Sliding and rotation are separate idealized cases. These are not whole-well hookload or torque predictions, and omit doglegs, curvature forces, pressure-area effects, stiffness, buckling, simultaneous rotation and translation, cuttings, tool-joint details and actual contact behavior. No operational limits or recommended friction coefficients are implied.
+
+References: [Design of oil wells using analytical friction models](https://www.sciencedirect.com/science/article/abs/pii/S0920410501001474), and [Introduction to Drilling Engineering: advanced directional drilling](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter13_advanced_dd.html).
 
 ## References and further reading
 

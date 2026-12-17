@@ -15,6 +15,9 @@ function pumpOutput(d,s,e) {
 function horsepower(q,p){return number(q)*number(p)/1714;}
 function nozzleArea(n,d){number(n,true);number(d,true);if(!Number.isInteger(n)||!Number.isInteger(d))throw new Error('Nozzle count and size in 32nds must be integers.');return n*Math.PI/4*(d/32)**2;}
 function velocity(q,a){return number(q)*231/(12*60*number(a,true));}
+function buoyancy(m,s){number(m);number(s,true);if(m>s)throw new Error('Mud density must not exceed material density in this model.');return 1-m/s;}
+function inclination(a){number(a);if(a>90)throw new Error('Inclination must be between 0 and 90 degrees.');return a===0?[1,0]:a===90?[0,1]:[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];}
+function drag(w,a,f){return number(w)*inclination(a)[1]*number(f);}
 export const calculators = [
  {name:'Hydrostatic pressure', unit:'psi', formula:'0.052 × MW × TVD', note:'Uniform fluid density; use true vertical depth, not measured depth.', fields:[['Mud weight (ppg)',10],['TVD (ft)',10000]], run:(m,d)=>.052*number(m,true)*number(d)},
  {name:'Equivalent circulating density',unit:'ppg',formula:'MW + ΔP / (0.052 × TVD)',note:'Supply annular friction loss; this does not predict friction. Assumes zero surface backpressure.',fields:[['Mud weight (ppg)',10],['TVD (ft)',10000],['Annular friction loss (psi)',260]],run:(m,d,p)=>number(m,true)+number(p)/(.052*number(d,true))},
@@ -34,6 +37,12 @@ export const calculators = [
  {name:'Hydraulic power intensity',unit:'hp/in²',formula:'Bit HHP / (π × D² / 4)',note:'Use supplied bit pressure drop, not total standpipe pressure. No target HSI implied.',fields:[['Flow (US gpm)',400],['Bit pressure drop (psi)',1000],['Bit diameter (in)',8.5]],run:(q,p,d)=>horsepower(q,p)/(Math.PI*number(d,true)**2/4)},
  {name:'Internal pipe fluid velocity',unit:'ft/s',formula:'231 × Q / (720 × π × ID² / 4)',note:'Full uniform circular bore, bulk mean speed.',fields:[['Flow (US gpm)',400],['Pipe ID (in)',4]],run:(q,d)=>velocity(q,Math.PI*number(d,true)**2/4)},
  {name:'Theoretical circulation time',unit:'min',formula:'42 × volume / Q',note:'Constant flow and supplied volume; excludes losses, mixing and transport delays. Not a bottoms-up detection prediction.',fields:[['Volume (bbl)',100],['Flow (US gpm)',400]],run:(v,q)=>42*number(v)/number(q,true)}
+,
+ {name:'Buoyancy factor',unit:'ratio',formula:'1 − mud density / material density',note:'Same fluid density inside and outside; excludes pressure-area effects and lighter-than-fluid materials.',fields:[['Mud density (ppg)',10],['Material density (ppg)',65.5]],run:(m,s)=>buoyancy(m,s)},
+ {name:'Buoyed string weight',unit:'lbf',formula:'Total air weight × buoyancy factor',note:'Use total weight in air, not lb/ft; equal internal and external fluid densities.',fields:[['Total air weight (lbf)',10000],['Mud density (ppg)',10],['Material density (ppg)',65.5]],run:(w,m,s)=>number(w)*buoyancy(m,s)},
+ {name:'Axial weight component',unit:'lbf',formula:'Buoyed weight × cos(inclination)',note:'Straight section; angle from vertical, 0–90°. Not surface hookload.',fields:[['Buoyed section weight (lbf)',8000],['Inclination (degrees)',60]],run:(w,a)=>number(w)*inclination(a)[0]},
+ {name:'Straight-section drag',unit:'lbf',formula:'μ × buoyed weight × sin(inclination)',note:'Ideal gravity-only contact, sliding without rotation. User-supplied friction coefficient; not calibrated.',fields:[['Buoyed section weight (lbf)',8000],['Inclination (degrees)',60],['Friction coefficient',0.2]],run:(w,a,f)=>drag(w,a,f)},
+ {name:'Rotational friction torque',unit:'ft·lbf',formula:'μ × buoyed weight × sin(inclination) × radius / 12',note:'Rotation only in a straight section; supplied contact radius in inches. Not total surface torque or allowable torque.',fields:[['Buoyed section weight (lbf)',8000],['Inclination (degrees)',60],['Friction coefficient',0.2],['Contact radius (in)',2.5]],run:(w,a,f,r)=>drag(w,a,f)*number(r,true)/12}
 
 ];
 export function calculate(index,values) {

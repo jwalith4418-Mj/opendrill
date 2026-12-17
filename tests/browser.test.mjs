@@ -15,3 +15,10 @@ test('hydraulics zero flow',()=>{assert.equal(calculate(11,[0,1000]),0);assert.e
 test('invalid nozzle counts and sizes',()=>{for(const args of [[0,12],[3,0],[1.5,12],[3,12.5]])assert.throws(()=>calculate(12,args));});
 test('invalid denominators',()=>{for(const [i,args] of [[13,[100,0]],[14,[100,100,0]],[15,[100,0]],[16,[100,0]]])assert.throws(()=>calculate(i,args));});
 test('invalid pressure',()=>assert.throws(()=>calculate(11,[100,-1])));
+
+for(const [i,args,expected] of [[17,[10,50],0.8],[18,[10000,10,50],8000],[19,[8000,60],4000],[20,[8000,30,0.2],800],[21,[8000,30,0.2,3],200]])test('torque drag example '+i,()=>assert.ok(Math.abs(calculate(i,args)-expected)<1e-9));
+test('angle endpoints',()=>{assert.equal(calculate(19,[100,90]),0);assert.equal(calculate(20,[100,0,0.2]),0);assert.equal(calculate(20,[100,90,0.2]),20);});
+test('neutral buoyancy',()=>assert.equal(calculate(17,[50,50]),0));
+test('invalid densities',()=>{for(const args of [[60,50],[10,0],[-1,50]])assert.throws(()=>calculate(17,args));});
+test('invalid angles',()=>{for(const angle of [-1,91,NaN])assert.throws(()=>calculate(19,[100,angle]));});
+test('invalid friction and radius',()=>{assert.throws(()=>calculate(20,[100,30,-0.1]));assert.throws(()=>calculate(21,[100,30,0.2,0]));});
