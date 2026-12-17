@@ -4,6 +4,10 @@ An educational, dependency-free Python toolkit for petroleum engineering student
 
 **Status:** 0.1.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
+## Browser calculators
+
+A static interactive interface is available in [docs/](docs/). Run locally using `python -m http.server 8000 --directory docs` and open `http://localhost:8000`. GitHub Pages can publish the `main` branch's `/docs` folder. The browser formulas mirror the Python prototype; both need independent engineering review.
+
 ## Quick start
 
 Requires Python 3.10 or later. From the repository root:
