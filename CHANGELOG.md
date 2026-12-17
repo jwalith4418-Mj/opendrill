@@ -1,5 +1,12 @@
 # Changelog
 
+## Petroleum geology visual learning
+
+- Expanded Chapter 2 with rock types, petroleum-system processes, exploration and drilling connections.
+- Added attributed 4K-class photographs, external real core references, a rotatable 3D conceptual petroleum system and 4K illustration export.
+- Added pore-volume exercise, worked seismic example, knowledge checks and regression tests.
+
+
 ## High-resolution and 3D visual atlas
 
 - Added three source-attributed 4K-class real rig photographs with responsive previews and original links.
