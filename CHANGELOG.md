@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.2 — workspace redesign
+
+- Shared responsive engineering workspace, navigation, scalable SVG logo and favicon.
+- Six introductory learning topics with formula context and links to interactive modules.
+- Retained calculation logic, unit switching and reports; added static UI contract and inline module syntax tests.
+- Independent engineering and visual browser review remain pending.
+
 ## 1.0.0-rc.1 — release candidate
 
 - Search and category navigation for the 22 browser calculators.

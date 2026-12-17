@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opendrill-toolkit"
-version = "1.0.0rc1"
+version = "1.0.0rc2"
 description = "Educational drilling engineering calculations in US oilfield units"
 readme = "README.md"
 requires-python = ">=3.10"
