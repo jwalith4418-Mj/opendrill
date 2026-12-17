@@ -17,7 +17,7 @@ from .survey import survey_trajectory
 
 from .units import convert_unit
 
-__version__ = '0.9.0'
+__version__ = '1.0.0rc1'
 __all__ = ['hydrostatic_pressure', 'equivalent_circulating_density',
            'annular_velocity', 'annular_volume', 'npt_percentage',
            'psi_to_bar', 'ppg_to_kg_m3', 'pipe_capacity', 'pipe_metal_displacement',

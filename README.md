@@ -2,7 +2,15 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.9.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 1.0.0-rc.1 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+
+## Get started
+
+- [Open the browser toolkit](https://rajkumar0103.github.io/opendrill/) — no installation needed.
+- [Engineering review checklist](REVIEW.md) — independent review is open.
+- [Changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
+
+For local use, clone the repository, enter the project directory and run `python -m pip install .` (Python 3.10+). For the browser interface run `python -m http.server 8000 --directory docs`. Run both `python -m unittest discover -s tests -v` and `node --test tests/*.test.mjs` (Node 22+ and Python on PATH). The parity test invokes Python using the `PYTHON` environment variable if set. No package registry publication or formal engineering approval is claimed.
 
 ## Browser calculators
 
