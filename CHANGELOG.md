@@ -1,5 +1,11 @@
 # Changelog
 
+## 3D wellbore explorer (phase 2)
+
+- Added a 3D wellbore page driven by the directional survey model: minimum-curvature arc interpolation at any measured depth, depth slider with bit marker and position readout, optional dogleg-severity colouring, editable fictional casing strings and fictional formation layers.
+- Depths and offsets use one true scale; tube and casing radii are exaggerated for visibility and the page says so. Casing and formations are teaching defaults, not designs.
+- Added "3D wellbore" navigation to every page and tests (arc interpolation checked against an explicit mid-station survey).
+
 ## 3D virtual rig (phase 1)
 
 - Added a physically shaded 3D land rig (Three.js 0.160.1 from CDN, PBR materials, image-based lighting, soft shadows) with orbit, zoom, click-to-select equipment and animated travelling block.

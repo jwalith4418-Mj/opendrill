@@ -16,6 +16,10 @@ For local use, clone the repository, enter the project directory and run `python
 
 [Open the 3D rig](https://rajkumar0103.github.io/opendrill/rig3d.html): orbit a generic, simplified land rig and select equipment to see its role, the matching academy chapter and related calculator. Requires WebGL and loads Three.js from a CDN; it is not to scale and not an equipment or rig-layout reference.
 
+## 3D wellbore explorer
+
+[Open the 3D wellbore](https://rajkumar0103.github.io/opendrill/wellbore3d.html): paste a survey in the standard `md_ft,inc_deg,azi_deg` format to view the trajectory in 3D with a depth slider, dogleg-severity colouring, fictional casing strings and formation layers. Radii are exaggerated for visibility; no uncertainty or grid/magnetic correction; not a well plan or casing design.
+
 ## Learning workspace
 
 The responsive interface includes shared navigation, a local SVG brand mark, categorized calculators and an introductory [learning centre](https://rajkumar0103.github.io/opendrill/learn.html) covering six foundational topics. It is not a complete curriculum or operational training course. Existing model implementations and report exports are retained. Browser rendering and independent engineering review remain open.
