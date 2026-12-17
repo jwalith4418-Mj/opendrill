@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenDrill | Directional survey</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#182c39;font:16px/1.5 system-ui,sans-serif}header{background:#102c3b;color:white;padding:24px 18px}header div,main{max-width:1100px;margin:auto}header a{color:#aee3e8}main{padding:20px 14px 40px}.warning{background:#fff7e6;border-left:4px solid #ba7410;padding:14px}.panel{background:white;border:1px solid #cbdce0;border-radius:12px;padding:16px;margin-top:16px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button{background:#12626c;color:white;border:0;border-radius:6px;padding:9px 13px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}textarea{width:100%;min-height:180px;font:14px/1.5 monospace;padding:10px;border:1px solid #879fa9;border-radius:5px;margin:12px 0}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.plots svg{width:100%;height:auto;background:#f5f8f9}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:right;padding:9px;border-bottom:1px solid #dce7e9}th{font-size:.9rem}.error{color:#93291e}small{color:#435966}a{color:#125c72}
+</style></head><body><header><div><a href="./">← OpenDrill calculators</a><h1>Directional survey explorer</h1><p>Minimum-curvature coordinates and dogleg severity.</p></div></header><main><aside class="warning"><strong>Educational only.</strong> Not a well plan, steering, anti-collision or survey QA tool. All coordinates are relative to the first station. Azimuths must share the same north reference; no magnetic or grid corrections. Use fictional data only.</aside><section class="panel"><h2>Survey stations</h2><p>Enter the exact header and MD in feet, inclination from vertical (0–180°), azimuth clockwise from north (0–below 360°). MD must strictly increase. Unquoted CSV only.</p><div class="controls"><button id="sample">Load fictional example</button><label>Import CSV <input id="file" type="file" accept=".csv,text/csv"></label></div><label for="csv">Survey CSV</label><textarea id="csv" spellcheck="false"></textarea><div class="controls"><button id="run">Calculate trajectory</button><button id="download" disabled>Export results CSV</button></div></section><section class="panel"><h2>Trajectory results</h2><div id="out" aria-live="polite"></div></section></main><script type="module">
+import {sample,trajectory,parseSurvey,columns,resultsCSV} from './survey.mjs';
+const input=document.getElementById('csv'),out=document.getElementById('out'),download=document.getElementById('download');
+let result=null;
+const fmt=x=>x===null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:3}).format(x);
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function svgEl(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;}
+function plot(rows,xKey,yKey,title,flipY){
+ const w=el('div');w.append(el('h3',title));
+ const svg=svgEl('svg',{viewBox:'0 0 380 300',role:'img','aria-label':title+' station-to-station line segments'});
+ const xs=rows.map(r=>r[xKey]),ys=rows.map(r=>r[yKey]);
+ const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+ const scale=Math.min(290/Math.max(xmax-xmin,1),220/Math.max(ymax-ymin,1));
+ const X=x=>190+(x-(xmin+xmax)/2)*scale,Y=y=>140+(flipY?1:-1)*(y-(ymin+ymax)/2)*scale;
+ const border=svgEl('rect',{x:40,y:25,width:300,height:230,fill:'none',stroke:'#b6c9ce'});svg.append(border);
+ svg.append(svgEl('polyline',{points:rows.map(r=>X(r[xKey])+','+Y(r[yKey])).join(' '),fill:'none',stroke:'#12626c','stroke-width':2.5}));
+ for(const r of [rows[0],rows.at(-1)])svg.append(svgEl('circle',{cx:X(r[xKey]),cy:Y(r[yKey]),r:4,fill:'#c16c31'}));
+ for(const [x,y,s] of [[40,277,xKey+' ft: '+fmt(xmin)+' to '+fmt(xmax)],[40,16,yKey+' ft: '+fmt(ymin)+' to '+fmt(ymax)]]){const t=svgEl('text',{x,y,'font-size':11,fill:'#182c39'});t.textContent=s;svg.append(t);}
+ w.append(svg);return w;
+}
+function reset(message){result=null;download.disabled=true;out.replaceChildren(el('p',message));}
+function run(){try{
+ result=trajectory(parseSurvey(input.value));download.disabled=false;out.replaceChildren();
+ const end=result.at(-1);out.append(el('p','Final station: MD '+fmt(end.md)+' ft · relative TVD '+fmt(end.tvd)+' ft · closure '+fmt(end.closure)+' ft'));
+ const plots=el('div',undefined,'plots');plots.append(plot(result,'east','north','Plan view (equal scale)',false),plot(result,'closure','tvd','Radial departure vs relative TVD',true));out.append(plots,el('small','Plots join station positions with straight lines for display; not interpolated arcs. Radial departure is not a fixed-azimuth vertical section.'));
+ const wrap=el('div',undefined,'table'),t=el('table'),head=el('thead'),hr=el('tr');for(const k of ['MD ft','Inc °','Azi °','TVD ft','North ft','East ft','Dogleg °','DLS °/100ft','RF','Closure ft']){const th=el('th',k);th.scope='col';hr.append(th);}head.append(hr);t.append(head);const body=el('tbody');for(const r of result){const tr=el('tr');for(const k of columns)tr.append(el('td',fmt(r[k])));body.append(tr);}t.append(body);wrap.append(t);out.append(wrap);
+ }catch(e){reset(e.message);out.firstChild.className='error';}}
+ input.addEventListener('input',()=>reset('Data changed — calculate again.'));
+ document.getElementById('sample').onclick=()=>{input.value=sample;run();};
+ document.getElementById('run').onclick=run;
+ document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024){reset('Maximum file size is 1 MiB.');return;}try{input.value=await f.text();run();}catch{reset('Could not read file.');}};
+ download.onclick=()=>{if(!result)return;const url=URL.createObjectURL(new Blob([resultsCSV(result)],{type:'text/csv'}));const a=el('a');a.href=url;a.download='opendrill-survey-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ input.value=sample;run();
+</script></body></html>

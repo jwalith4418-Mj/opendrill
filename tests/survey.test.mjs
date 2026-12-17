@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {trajectory,parseSurvey,resultsCSV,sample} from '../docs/survey.mjs';
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+test('vertical',()=>{const r=trajectory([[0,0,0],[100,0,270]]).at(-1);assert.deepEqual([r.tvd,r.north,r.east,r.dls],[100,0,0,0]);});
+test('quarter circle',()=>{const r=trajectory([[0,0,0],[100,90,90]]).at(-1);close(r.tvd,200/Math.PI);close(r.east,200/Math.PI);close(r.north,0);close(r.dls,90);});
+test('horizontal',()=>{const r=trajectory([[100,90,180],[200,90,180]]).at(-1);close(r.north,-100);close(r.tvd,0);assert.equal(r.dls,0);});
+test('wrap',()=>{const r=trajectory([[0,90,359],[100,90,1]]).at(-1);close(r.dls,2);close(r.east,0);});
+test('origin',()=>{const r=trajectory([[500,30,45],[600,30,45]])[0];assert.deepEqual([r.tvd,r.north,r.east,r.dls],[0,0,0,null]);});
+test('invalid stations',()=>{for(const r of [[[0,0,0]],[[0,0,0],[0,0,0]],[[0,0,0],[1,181,0]],[[0,0,0],[1,0,360]],[[0,0,0],[1,180,0]]])assert.throws(()=>trajectory(r));});
+test('CSV parse and export',()=>{const rows=trajectory(parseSurvey(sample));assert.equal(rows.length,6);assert.equal(resultsCSV(rows).trim().split('\n').length,7);assert.throws(()=>parseSurvey('md_ft,inc_deg,azi_deg\n0,,0'));});
