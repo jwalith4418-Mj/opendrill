@@ -15,7 +15,7 @@ from .ddr import analyze_ddr_csv
 
 from .survey import survey_trajectory
 
-__version__ = '0.7.0'
+__version__ = '0.8.0'
 __all__ = ['hydrostatic_pressure', 'equivalent_circulating_density',
            'annular_velocity', 'annular_volume', 'npt_percentage',
            'psi_to_bar', 'ppg_to_kg_m3', 'pipe_capacity', 'pipe_metal_displacement',

@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.7.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.8.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
@@ -28,6 +28,10 @@ print(summarize_bha([Component("Bit", 1, 8), Component("Collar", 30, 6.5, 2.5)])
 [Open the survey explorer](https://rajkumar0103.github.io/opendrill/survey.html). Enter `md_ft,inc_deg,azi_deg` stations in strictly increasing measured depth, with inclination measured from vertical and azimuth clockwise from a common north reference. All coordinates are relative to the first station (not necessarily surface). The minimum-curvature model uses the angle β between unit tangents, ratio factor RF = 2 tan(β/2)/β (limit 1), and increments ΔMD × RF × (u + v)/2. Dogleg severity is β in degrees × 100 / ΔMD(ft). Near-antipodal tangents are rejected. The plan and radial-departure profile connect computed station points, not continuous interpolated arcs. No uncertainty, magnetic/grid correction, collision, steering or design checks.
 
 Python: `survey_trajectory([(0,0,0),(100,90,90)])` returns station dictionaries. Reference: [Introduction to Drilling Engineering, Chapter 12](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter12_dd_calculations.html); Sawaryn and Thorogood, SPE Drilling & Completion 20(1), 2005, *A Compendium of Directional Calculations Based on the Minimum Curvature Method*.
+
+## Printable engineering reports (v0.8.0)
+
+Each calculator, BHA builder, DDR dashboard and survey explorer now includes a **Download printable report** button. It recalculates from current inputs, creates a standalone HTML document locally, and includes units, results, version, UTC creation time and model limitations. Open the downloaded HTML in a browser and use Print → Save as PDF, or print to paper. No PDF engine or server upload is required; print layout depends on the browser. Reports contain tables rather than chart images and do not provide engineering approval or certification. Never enter confidential data.
 
 ## Quick start
 

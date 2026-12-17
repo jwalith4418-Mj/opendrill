@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {makeReport,calculationReport,bhaReport,ddrReport,surveyReport,REPORT_VERSION} from '../docs/report.mjs';
+import {calculators,calculate} from '../docs/calculators.mjs';
+import {summarizeBha} from '../docs/bha.mjs';
+import {analyzeCSV,sampleCSV} from '../docs/ddr.mjs';
+import {trajectory} from '../docs/survey.mjs';
+const html=r=>makeReport({...r,generatedAt:'2026-01-01T00:00:00Z'});
+test('report metadata and limitations',()=>{const s=html(calculationReport(calculators[0],[10,10000],calculate(0,[10,10000])));assert.ok(s.includes(REPORT_VERSION));assert.ok(s.includes('5200'));assert.ok(s.includes('2026-01-01T00:00:00Z'));assert.ok(s.includes('Not independently validated'));});
+test('HTML escaped',()=>{const s=html({title:'<script>alert(1)</script>',sections:[{title:'x',headers:['x'],rows:[['<img src=x onerror=alert(1)>']]}],notes:['&']});assert.ok(s.includes('&lt;script&gt;'));assert.ok(!s.includes('<script>'));assert.ok(!s.includes('<img'));assert.ok(s.includes('&amp;'));});
+test('malformed report rejected',()=>{assert.throws(()=>html({title:'x',sections:[{headers:['a','b'],rows:[[1]]}]}));assert.throws(()=>html({title:'x',sections:[{headers:['a'],rows:[[Infinity]]}]}));});
+test('BHA dimensions and unknown ID',()=>{const rows=[{name:'Bit',length:1,od:8,id:null},{name:'Collar',length:30,od:6.5,id:2.5}];const s=html(bhaReport(rows,summarizeBha(rows)));assert.ok(s.includes('31'));assert.ok(s.includes('Unknown'));assert.ok(s.includes('Collar'));});
+test('DDR report totals',()=>{const s=html(ddrReport(analyzeCSV(sampleCSV)));assert.ok(s.includes('1000'));assert.ok(s.includes('12.5'));assert.ok(s.includes('equipment'));});
+test('survey relative datum',()=>{const s=html(surveyReport(trajectory([[0,0,0],[100,0,0]])));assert.ok(s.includes('relative to first station'));assert.ok(s.includes('100'));assert.ok(s.includes('DLS'));});
+test('all calculators produce reports',()=>{calculators.forEach((c,i)=>{const values=c.fields.map(f=>f[1]);assert.ok(html(calculationReport(c,values,calculate(i,values))).includes('Assumptions and limitations'));});});
+test('no active scripts or external requests',()=>{const s=html({title:'x',sections:[{title:'x',headers:['a'],rows:[[1]]}]});assert.ok(!/<script|<iframe|<link|<img/i.test(s));});
