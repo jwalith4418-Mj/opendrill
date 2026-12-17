@@ -2,11 +2,22 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.2.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.3.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
 A static interactive interface is available in [docs/](docs/). Run locally using `python -m http.server 8000 --directory docs` and open `http://localhost:8000`. GitHub Pages can publish the `main` branch's `/docs` folder. The browser formulas mirror the Python prototype; both need independent engineering review.
+
+## BHA geometry builder (v0.3.0)
+
+[Open the browser BHA builder](https://rajkumar0103.github.io/opendrill/bha.html). Enter fictional or nonconfidential component length, OD and optional ID, reorder the sequence from bit to top, and view total length, maximum entered OD, minimum entered ID and unknown-ID count. The schematic represents relative OD, not vertical length to scale. It does not evaluate connection compatibility, drift, actual clearances, hydraulics, loads, well trajectory or tool suitability. Unknown IDs remain unknown.
+
+Python example:
+
+```python
+from opendrill import Component, summarize_bha
+print(summarize_bha([Component("Bit", 1, 8), Component("Collar", 30, 6.5, 2.5)]))
+```
 
 ## Quick start
 
@@ -67,7 +78,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections, reproducible examples and i
 
 - Add documented SI-unit interfaces and cross-checks.
 - Add synthetic daily drilling report analysis examples.
-- Investigate a BHA geometry data model; avoid automatic equipment suitability claims.
+- Improve the educational BHA geometry model after independent feedback; avoid automatic equipment suitability claims.
 - Seek independent engineering review and real user feedback before expanding models.
 
 ## License

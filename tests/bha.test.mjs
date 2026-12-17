@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {summarizeBha} from '../docs/bha.mjs';
+const row={name:'Collar',length:30,od:6.5,id:2.5};
+test('summary',()=>assert.deepEqual(summarizeBha([{name:'Bit',length:1,od:8,id:null},row]),{totalLength:31,maxOD:8,minID:2.5,unknown:1,count:2}));
+test('unknown ID',()=>assert.equal(summarizeBha([{...row,id:null}]).minID,null));
+test('minimum entered ID',()=>assert.equal(summarizeBha([row,{...row,id:2}]).minID,2));
+test('empty list',()=>assert.throws(()=>summarizeBha([])));
+test('invalid dimensions',()=>{for(const patch of [{length:0},{od:0},{id:6.5},{id:0},{length:NaN}])assert.throws(()=>summarizeBha([{...row,...patch}]));});
+test('invalid name',()=>assert.throws(()=>summarizeBha([{...row,name:' '} ])));
