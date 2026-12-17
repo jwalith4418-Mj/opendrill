@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 1.0.0-rc.2 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 1.0.0-rc.3 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Get started
 
@@ -48,6 +48,10 @@ Each calculator, BHA builder, DDR dashboard and survey explorer now includes a *
 ## Calculator unit switching (v0.9.0)
 
 The calculator homepage supports oilfield and metric (SI-derived practical units) input and output. The same original oilfield formulas are evaluated after conversion; the displayed result is then converted. The pressure and density conversion tools retain their original input and output units; nozzle size remains an integer designation in 32nds of an inch; angles, percentages and time units are unchanged. The BHA, DDR and directional survey modules still use oilfield units and their existing CSV schemas. Printable calculator reports include entered inputs, original formula units and the metric result when applicable. Python users can call `convert_unit(10000, 'ft')` to receive `(3048.0, 'm')`; pass `to_metric=False` with the same oilfield unit key for the inverse. Factors use international foot/inch, US gallon, pound-force and mechanical horsepower definitions. Unit conversion does not remove approximation in the original formulas.
+
+## Worked calculation reports
+
+Every calculator report explains its purpose, symbols, constants, given inputs, conversions, numerical arithmetic steps, final result and limitations. The worked calculation is cross-checked against the original calculator; intermediate displayed numbers are rounded for readability, not used as rounded inputs. Metric reports show the conversion arithmetic. BHA and DDR reports show aggregate arithmetic and survey reports describe the minimum-curvature method and interval accumulation; the latter does not yet print every tangent-vector intermediate. Independent engineering and print-layout review remain pending.
 
 ## Quick start
 

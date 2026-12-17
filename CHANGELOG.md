@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.3 — worked calculation reports
+
+- All 22 calculator exports now include worked numerical arithmetic, definitions and assumptions, with explicit metric conversion steps.
+- Added assembly and DDR aggregate arithmetic and directional survey interval explanations.
+- Added worked-report regression tests; no change to core calculation formulas (pump percentage formula label clarified).
+
+
 ## 1.0.0-rc.2 — workspace redesign
 
 - Shared responsive engineering workspace, navigation, scalable SVG logo and favicon.

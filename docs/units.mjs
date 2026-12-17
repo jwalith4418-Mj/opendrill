@@ -1,5 +1,6 @@
 // Factors convert oilfield values to metric display values.
 import {calculators,calculate} from './calculators.mjs';
+import {workedCalculation,show} from './worked.mjs';
 export const units=Object.freeze({
  'ft':['m',0.3048],'in':['mm',25.4],'ppg':['kg/m³',0.45359237/0.003785411784],
  'psi':['kPa',6.894757293168],'US gpm':['L/min',3.785411784],
@@ -48,10 +49,13 @@ export function calculateDisplayed(i,values,metric=false){
  return {canonical,canonicalResult:result,result:scale(result,metric?output[1]:1)};
 }
 export function unitAwareReport(i,values,metric=false){
- const c=calculators[i],shown=displayCalculator(i,metric),r=calculateDisplayed(i,values,metric);
- const sections=[{title:'Entered inputs',headers:['Parameter','Value'],rows:shown.fields.map(([label],j)=>[label,values[j]])}];
- if(metric)sections.push({title:'Inputs converted to original formula units',headers:['Parameter','Value'],rows:c.fields.map(([label],j)=>[label,r.canonical[j]])});
- sections.push({title:'Original oilfield formula',headers:['Formula','Result','Unit'],rows:[[c.formula,r.canonicalResult,c.unit]]});
- if(metric)sections.push({title:'Metric display result',headers:['Result','Unit'],rows:[[r.result,shown.unit]]});
- return {title:c.name,sections,notes:[c.note,'Original formula units are retained for calculation; metric display uses dimensional conversions. Fixed conversion tools and nozzle designation remain unchanged.','Educational calculation, not a recommendation.']};
+ const c=calculators[i],shown=displayCalculator(i,metric),r=calculateDisplayed(i,values,metric),w=workedCalculation(i,r.canonical),m=mapping(i);
+ const sections=[{title:'1. Understand the calculation',headers:['Topic','Explanation'],rows:[['What are we finding?',w.purpose],['Symbols and meanings',w.symbols],['Constants and conversions',w.constants]]},{title:'2. Given values',headers:['Parameter','Entered value'],rows:shown.fields.map(([label],j)=>[label,values[j]])}];
+ if(metric)sections.push({title:'3. Convert entered inputs to original formula units',headers:['Parameter','Conversion with substituted values','Converted value'],rows:c.fields.map(([label],j)=>{const f=units[m.fields[j]]?.[1];return [label,f?show(values[j])+' ÷ '+show(f):'No conversion needed',r.canonical[j]];})});
+ sections.push({title:'4. Original oilfield formula',headers:['Formula','How to read it'],rows:[[c.formula,'Use the given values in the units defined above. Squared means multiply a number by itself; work through the arithmetic below.']]});
+ sections.push({title:'5. Step-by-step calculation',headers:['Step','What to do and why','Substitute values and calculate'],rows:w.steps});
+ sections.push({title:'6. Final answer in original units',headers:['Result','Unit'],rows:[[r.canonicalResult,c.unit]]});
+ if(metric)sections.push({title:'7. Metric display result',headers:['Conversion arithmetic','Result','Unit'],rows:[[m.output[1]===1?'No output conversion needed':show(r.canonicalResult)+' × '+show(m.output[1]),r.result,shown.unit]]});
+ sections.push({title:'8. Interpret the result',headers:['Meaning','Calculated value'],rows:[[w.purpose,show(r.result)+' '+shown.unit]]});
+ return {title:c.name,sections,notes:[c.note,'Intermediate display numbers are shown to up to 15 significant digits; calculations retain full floating-point precision. Small rounding differences are possible.','Original formula units are retained for calculation; metric display uses dimensional conversions. Fixed conversion tools and nozzle designation remain unchanged.','Educational calculation, not a recommendation.']};
 }
