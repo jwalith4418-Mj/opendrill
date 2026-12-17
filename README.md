@@ -167,3 +167,7 @@ The first academy chapter introduces drilling through a conceptual onshore rigsi
 ### Start from zero
 
 Chapter 1 starts with drilling, its purposes, well anatomy, drilling methods, location, pressure-management concepts and well classifications by purpose and trajectory, before the virtual rigsite tour. Original conceptual figures and a self-check reinforce the distinctions.
+
+### High-resolution and 3D learning media
+
+Chapter 1 includes three real rig photos with verified original widths above 3840 px; attribution and original-source links are included. Browser previews are responsive external resources, not local 4K downloads. An optional external Sketchfab derrick viewer (Zeneric, CC BY 4.0; model also catalogued on Wikimedia Commons) loads on user request. The original dependency-free 3D well trajectory explorer uses real 3D coordinates and a camera projection; it is conceptual, not photorealistic or validated geometry. Third-party licenses remain separate from MIT. Browser and external asset availability require visual verification.

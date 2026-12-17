@@ -1,5 +1,12 @@
 # Changelog
 
+## High-resolution and 3D visual atlas
+
+- Added three source-attributed 4K-class real rig photographs with responsive previews and original links.
+- Added optional external derrick model viewer and an original interactive 3D well trajectory explorer with camera rotation, elevation and zoom.
+- Retained conceptual 2D diagrams as supplementary accessible explanations; photorealistic subsurface media and full visual review remain pending.
+
+
 ## Drilling fundamentals before the rigsite tour
 
 - Added an absolute-beginner sequence covering drilling, why wells are drilled, well anatomy, drilling methods, and classifications by purpose and trajectory.
