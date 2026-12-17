@@ -1,0 +1,60 @@
+# OpenDrill — Drilling Engineering Toolkit
+
+An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This initial release focuses on transparent formulas, explicit oilfield units and reproducible examples.
+
+**Status:** 0.1.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+
+## Quick start
+
+Requires Python 3.10 or later. From the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+No third-party runtime libraries are required. Optional local installation: `python -m pip install .`.
+
+```python
+from opendrill import hydrostatic_pressure, equivalent_circulating_density
+from opendrill import annular_velocity, annular_volume, npt_percentage
+
+print(hydrostatic_pressure(10, 10000))                 # 5200 psi
+print(equivalent_circulating_density(10, 10000, 260))  # 10.5 ppg
+print(round(annular_velocity(400, 8.5, 5), 2))         # ft/min
+print(round(annular_volume(8.5, 5, 1000), 2))           # bbl
+print(npt_percentage(6, 24))                          # 25 percent
+```
+
+## Models and assumptions
+
+| Function | Units | Model |
+|---|---|---|
+| Hydrostatic pressure | ppg, ft TVD → psi | 0.052 × density × TVD; uniform fluid density, gauge pressure |
+| ECD | ppg, ft TVD, psi → ppg | density + friction loss / (0.052 × TVD); friction loss is supplied, not predicted; zero surface backpressure |
+| Annular velocity | US gpm, inches → ft/min | Q / cross-sectional area with unit conversions; bulk average, full circular annulus |
+| Annular volume | inches, ft length → bbl | circular annular area × length; constant diameter, 42 US gal/bbl |
+| NPT | hours → % | NPT / total time × 100; total includes NPT |
+| Pressure conversion | psi → bar | 1 psi ≈ 0.06894757293 bar |
+| Density conversion | ppg → kg/m³ | 1 lb = 0.45359237 kg; 1 US gal = 0.003785411784 m³ |
+
+TVD is true vertical depth, not measured depth. Annular volume uses section length, not TVD. Models omit transient effects, cuttings, eccentric flow effects, compressibility, variable geometry and temperature effects. No pressure-loss correlation, tool compatibility verdict or operating envelope is implemented. Values are illustrative, not recommended parameters.
+
+## References and further reading
+
+- Roman Shor, *Introduction to Drilling Engineering*, [Drilling Fluid Calculations](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter06_fluid_calculations.html) and [Borehole Hydraulics](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter07_borehole_hydraulics.html).
+- Annular area and volume are derived from elementary circular geometry and US customary unit definitions.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections, reproducible examples and independently checked test cases are welcome. Do not submit confidential operational data.
+
+## Roadmap
+
+- Add documented SI-unit interfaces and cross-checks.
+- Add synthetic daily drilling report analysis examples.
+- Investigate a BHA geometry data model; avoid automatic equipment suitability claims.
+- Seek independent engineering review and real user feedback before expanding models.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Initial prototype prepared with AI assistance; maintainers should independently review the code and calculations before publishing or relying on them.
