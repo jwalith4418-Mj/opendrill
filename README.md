@@ -1,8 +1,8 @@
 # OpenDrill — Drilling Engineering Toolkit
 
-An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This initial release focuses on transparent formulas, explicit oilfield units and reproducible examples.
+An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.1.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.2.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
@@ -42,6 +42,17 @@ print(npt_percentage(6, 24))                          # 25 percent
 | Density conversion | ppg → kg/m³ | 1 lb = 0.45359237 kg; 1 US gal = 0.003785411784 m³ |
 
 TVD is true vertical depth, not measured depth. Annular volume uses section length, not TVD. Models omit transient effects, cuttings, eccentric flow effects, compressibility, variable geometry and temperature effects. No pressure-loss correlation, tool compatibility verdict or operating envelope is implemented. Values are illustrative, not recommended parameters.
+
+## Drill string geometry and pump output (v0.2.0)
+
+Four additional models use elementary cylindrical geometry and US customary units:
+
+- Internal pipe capacity: π × ID² / 4 × length(ft) × 12 / (231 × 42), in bbl.
+- Metal displacement: same volume equation with OD² − ID² replacing ID². This is metal volume, not actual trip displacement; joints, upsets, fluid filling, and closed-end effects are excluded.
+- Single-acting triplex pump output: three cylinders × liner area (in²) × stroke length (in) / 231 × volumetric efficiency (fraction), in US gal per stroke.
+- Triplex flow: estimated pump output × strokes per minute, in US gpm. Efficiency is user supplied as a percentage from 0 to 100; neither measured flow nor operating limits are predicted.
+
+Example: a hypothetical 6-inch liner, 12-inch stroke and 95% efficiency produces approximately 4.186 US gal/stroke or 418.61 US gpm at 100 strokes/min. This is arithmetic illustration, not a recommended pump setting. Use manufacturer data and independent review for real equipment.
 
 ## References and further reading
 

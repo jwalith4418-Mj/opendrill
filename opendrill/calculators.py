@@ -60,3 +60,33 @@ def psi_to_bar(pressure_psi: float) -> float:
 def ppg_to_kg_m3(density_ppg: float) -> float:
     """Convert density in lb per US gallon to kg/m³."""
     return _number(density_ppg, 'density_ppg') * (0.45359237 / 0.003785411784)
+
+
+def pipe_capacity(pipe_id_in: float, length_ft: float) -> float:
+    """Internal geometric volume in bbl for a uniform cylindrical bore."""
+    diameter = _number(pipe_id_in, 'pipe_id_in', positive=True)
+    length = _number(length_ft, 'length_ft')
+    return pi * diameter**2 / 4 * length * 12 / (231 * 42)
+
+
+def pipe_metal_displacement(pipe_od_in: float, pipe_id_in: float, length_ft: float) -> float:
+    """Metal volume in bbl; not closed-end or actual trip displacement."""
+    length = _number(length_ft, 'length_ft')
+    return _annular_area_in2(pipe_od_in, pipe_id_in) * length * 12 / (231 * 42)
+
+
+def triplex_pump_output(liner_id_in: float, stroke_length_in: float,
+                        efficiency_percent: float = 100) -> float:
+    """Estimated US gal/stroke for a single-acting triplex pump."""
+    diameter = _number(liner_id_in, 'liner_id_in', positive=True)
+    stroke = _number(stroke_length_in, 'stroke_length_in', positive=True)
+    efficiency = _number(efficiency_percent, 'efficiency_percent')
+    if efficiency > 100:
+        raise ValueError('efficiency cannot exceed 100 percent')
+    return 3 * pi * diameter**2 / 4 * stroke / 231 * efficiency / 100
+
+
+def triplex_pump_flow(liner_id_in: float, stroke_length_in: float,
+                      strokes_per_min: float, efficiency_percent: float = 100) -> float:
+    """Estimated US gpm; not a measured flow rate or pump operating limit."""
+    return triplex_pump_output(liner_id_in, stroke_length_in, efficiency_percent) * _number(strokes_per_min, 'strokes_per_min')
