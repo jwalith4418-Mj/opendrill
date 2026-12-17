@@ -175,3 +175,7 @@ Chapter 1 starts with drilling, its purposes, well anatomy, drilling methods, lo
 ### High-resolution and 3D learning media
 
 Chapter 1 includes three real rig photos with verified original widths above 3840 px; attribution and original-source links are included. Browser previews are responsive external resources, not local 4K downloads. An optional external Sketchfab derrick viewer (Zeneric, CC BY 4.0; model also catalogued on Wikimedia Commons) loads on user request. The original dependency-free 3D well trajectory explorer uses real 3D coordinates and a camera projection; it is conceptual, not photorealistic or validated geometry. Third-party licenses remain separate from MIT. Browser and external asset availability require visual verification.
+
+### Petroleum geology learning expansion
+
+Chapter 2 covers rock types, petroleum generation and migration, traps, porosity/permeability/saturation, exploration and drilling relevance. Two externally hosted 4K-class CC BY 4.0 photographs are attributed; real core and micrograph sources are linked. An original rotatable shaded 3D conceptual block has selectable stages and 3840 × 2160 PNG export. The pore-volume exercise and seismic travel-time example are educational arithmetic only. No geological simulation, reserve estimate or well design is provided. Browser visual checks remain pending.
