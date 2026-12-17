@@ -24,3 +24,19 @@ test('every equipment item has a scene node and the page pins Three.js',()=>{
  assert.match(page,/three@\d+\.\d+\.\d+/);
  assert.match(page,/id="rig-fallback"/);assert.match(page,/Educational only/);
 });
+
+import {calculators} from '../docs/calculators.mjs';
+
+test('rig equipment points to relevant lessons and available calculations',()=>{
+ const chapters={derrick:4,crown:4,travelling:4,topdrive:4,drawworks:4,rotary:4,
+  pipe:7,pumps:13,tanks:10,bop:19,generators:4};
+ const names=new Set(calculators.map(c=>c.name));
+ for(const e of equipment){
+  assert.equal(e.chapter,'chapter-'+chapters[e.id],e.id);
+  if(e.calc!==null)assert.ok(names.has(e.calc),e.calc);
+ }
+ assert.equal(byId('pumps').calc,'Triplex pump output');
+ assert.equal(byId('pipe').calc,'Drill pipe capacity');
+ assert.equal(byId('bop').calc,null);
+ assert.equal(byId('tanks').calc,null);
+});

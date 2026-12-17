@@ -19,7 +19,7 @@ filter.addEventListener('input',applyFilter);category.addEventListener('change',
 function build(){grid.replaceChildren();selectors.length=0;
 calculators.forEach((original,i)=>{
  const c=displayCalculator(i,metric);
- const card=document.createElement('section');card.className='card';
+ const card=document.createElement('section');card.className='card';card.id='calc-'+c.name.replaceAll(' ','-');
  const marker=document.createElement('span');marker.className='card-index';marker.textContent=String(i+1).padStart(2,'0')+' / '+({fluids:'Fluids & geometry',performance:'Performance & units',pump:'Pipe & pumps',hydraulics:'Hydraulics',forces:'Torque & drag'}[groups[i]]);card.append(marker);
  const h=document.createElement('h2');h.textContent=c.name;card.append(h);
  const form=document.createElement('form');

@@ -12,7 +12,11 @@ let viewer=null;
 function show(e){for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(!!e&&b.dataset.id===e.id));
  detail.replaceChildren();if(!e){detail.innerHTML='<p>Select equipment in the scene or the list.</p>';return;}
  const h=document.createElement('h2');h.textContent=e.name;const p=document.createElement('p');p.textContent=e.summary;const ul=document.createElement('ul');for(const f of e.facts){const li=document.createElement('li');li.textContent=f;ul.append(li);}
- const a=document.createElement('a');a.href='./learn.html#'+e.chapter;a.textContent='Open academy chapter';const c=document.createElement('p');c.append('Related calculation: ',e.calc,' \u2014 ',Object.assign(document.createElement('a'),{href:'./',textContent:'open calculators'}));
+ const a=document.createElement('a');a.href='./learn.html#'+e.chapter;a.textContent='Open academy chapter';const c=document.createElement('p');
+ if(e.calc){
+  const link=document.createElement('a');link.href='./index.html#calc-'+e.calc.replaceAll(' ','-');link.textContent=e.calc;
+  c.append('Related calculation: ',link);
+ }else c.textContent='No related calculator available.';
  detail.append(h,p,ul,a,c);}
 function renderList(){list.replaceChildren();for(const e of equipment){if(filter.value&&e.zone!==filter.value)continue;const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.id=e.id;b.textContent=e.name;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>viewer?viewer.select(e.id):show(e));li.append(b);list.append(li);}}
 filter.addEventListener('change',renderList);renderList();
