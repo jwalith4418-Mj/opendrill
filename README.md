@@ -155,3 +155,7 @@ Chapters 4, 9, 10 and 11 now include expanded visual instruction. Photographs ar
 ### Historical technical reference map
 
 The academy maps its lessons and planned expansions to the IADC Drilling Manual, 11th edition (2000), chapter letters. This bibliographic reference does not imply endorsement, current compliance or independent validation. The copyrighted manual, images and tables are not included in the repository. New educational material is original; verify current standards and equipment-specific requirements independently.
+
+### Equipment learning libraries
+
+Expanded chapters 7, 8 and 23 with an interactive pipe cross-section, original worked section-property examples, 14 downhole tool explanations and seven fishing equipment entries. Linked manufacturer resources are external; the attributed Commons photograph retains CC BY-SA 4.0. The learning material is conceptual, not an equipment-selection or operating procedure.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Equipment learning expansion
+
+- Added 14 downhole tool and seven fishing equipment explanations, an interactive tubular geometry lab, worked examples and interview questions.
+- Corrected academy structure tests to check required content within each chapter instead of counting repeated words globally.
+
+
 ## Historical technical reference mapping
 
 - Mapped 22 IADC manual subject areas to the academy and identified deeper learning objectives.

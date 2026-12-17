@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const s=readFileSync(new URL('../docs/learn.html',import.meta.url),'utf8');
+test('equipment libraries contain individual lessons',()=>{for(const [id,count] of [['tool-library',14],['fishing-library',7]]){const section=s.split('id="'+id+'"')[1].split('</section>')[0];assert.equal((section.match(/class="tool-entry"/g)||[]).length,count);}assert.ok(s.includes('Joshua Doubek'));assert.ok(s.includes('creativecommons.org/licenses/by-sa/4.0/'));});
+test('pipe lab retains unique controls and calculation logic',()=>{for(const id of ['pipe-od','pipe-id','pipe-bore','pipe-steps'])assert.equal((s.match(new RegExp('id="'+id+'"','g'))||[]).length,1);assert.ok(s.includes('Math.PI*(D**4-d**4)/64'));assert.ok(s.includes('pipeUpdate()'));});
