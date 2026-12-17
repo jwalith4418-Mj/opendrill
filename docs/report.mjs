@@ -1,4 +1,4 @@
-export const REPORT_VERSION='0.8.0';
+export const REPORT_VERSION='0.9.0';
 export const DISCLAIMER='Educational prototype only. Not independently validated for operational decisions, well control, equipment selection, or engineering approval. No signature or certification is implied.';
 const escapeHTML=v=>String(v??'Unknown').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const cell=v=>{if(typeof v==='number'){if(!Number.isFinite(v))throw Error('Report values must be finite.');return String(v);}return escapeHTML(v);};

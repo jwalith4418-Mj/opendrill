@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculators,calculate} from '../docs/calculators.mjs';
+import {units,displayCalculator,convertInputs,calculateDisplayed,unitAwareReport} from '../docs/units.mjs';
+import {makeReport} from '../docs/report.mjs';
+const close=(a,b)=>assert.ok(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b)),a+' != '+b);
+test('all 22 calculator input round trips',()=>{calculators.forEach((c,i)=>{const values=c.fields.map(f=>f[1]);const converted=convertInputs(i,values,false,true);const back=convertInputs(i,converted,true,false);back.forEach((v,j)=>close(v,values[j]));});});
+test('all calculator results agree in both displays',()=>{calculators.forEach((c,i)=>{const values=c.fields.map(f=>f[1]);const displayed=displayCalculator(i,true);const result=calculateDisplayed(i,displayed.fields.map(f=>f[1]),true);close(result.canonicalResult,calculate(i,values));close(result.result,calculate(i,values)*(units[c.unit]?.[1]||1));});});
+test('reference pressure and depth conversions',()=>{const c=displayCalculator(0,true);assert.equal(c.fields[1][1],3048);assert.equal(c.unit,'kPa');close(calculateDisplayed(0,c.fields.map(f=>f[1]),true).result,5200*6.894757293168);});
+test('conversion tools and nozzle designation stay unchanged',()=>{for(const i of [5,6])assert.deepEqual(displayCalculator(i,true).fields,calculators[i].fields);assert.deepEqual(displayCalculator(12,true).fields,calculators[12].fields);});
+test('blank inputs preserved on switching',()=>assert.deepEqual(convertInputs(0,[null,10000],false,true),[null,3048]));
+test('nonfinite values rejected',()=>assert.throws(()=>convertInputs(0,[NaN,10000],false,true)));
+test('metric report keeps original formula units',()=>{const s=makeReport(unitAwareReport(0,displayCalculator(0,true).fields.map(f=>f[1]),true));for(const word of ['kPa','psi','ppg','kg/m³','Original oilfield formula'])assert.ok(s.includes(word));});
+test('metric report generated for every calculator',()=>calculators.forEach((c,i)=>assert.ok(makeReport(unitAwareReport(i,displayCalculator(i,true).fields.map(f=>f[1]),true)).includes('Metric display result'))));

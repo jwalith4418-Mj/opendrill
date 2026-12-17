@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.8.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.9.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
@@ -32,6 +32,10 @@ Python: `survey_trajectory([(0,0,0),(100,90,90)])` returns station dictionaries.
 ## Printable engineering reports (v0.8.0)
 
 Each calculator, BHA builder, DDR dashboard and survey explorer now includes a **Download printable report** button. It recalculates from current inputs, creates a standalone HTML document locally, and includes units, results, version, UTC creation time and model limitations. Open the downloaded HTML in a browser and use Print → Save as PDF, or print to paper. No PDF engine or server upload is required; print layout depends on the browser. Reports contain tables rather than chart images and do not provide engineering approval or certification. Never enter confidential data.
+
+## Calculator unit switching (v0.9.0)
+
+The calculator homepage supports oilfield and metric (SI-derived practical units) input and output. The same original oilfield formulas are evaluated after conversion; the displayed result is then converted. The pressure and density conversion tools retain their original input and output units; nozzle size remains an integer designation in 32nds of an inch; angles, percentages and time units are unchanged. The BHA, DDR and directional survey modules still use oilfield units and their existing CSV schemas. Printable calculator reports include entered inputs, original formula units and the metric result when applicable. Python users can call `convert_unit(10000, 'ft')` to receive `(3048.0, 'm')`; pass `to_metric=False` with the same oilfield unit key for the inverse. Factors use international foot/inch, US gallon, pound-force and mechanical horsepower definitions. Unit conversion does not remove approximation in the original formulas.
 
 ## Quick start
 
@@ -115,7 +119,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections, reproducible examples and i
 
 ## Roadmap
 
-- Add documented SI-unit interfaces and cross-checks.
+- Extend metric interfaces to BHA, DDR and survey modules after independent feedback.
 - Refine the DDR schema and analysis after independent feedback.
 - Improve the educational BHA geometry model after independent feedback; avoid automatic equipment suitability claims.
 - Seek independent engineering review and real user feedback before expanding models.
