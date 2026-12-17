@@ -12,6 +12,13 @@
 - Added 11 equipment entries across five systems, each linked to an academy chapter and related calculation, with a list/filter fallback if WebGL is unavailable.
 - Added the "3D virtual rig" navigation entry to every page and tests for catalogue integrity and links. The Python core stays dependency-free; only this page loads Three.js.
 
+## Petroleum geology visual learning
+
+- Expanded Chapter 2 with rock types, petroleum-system processes, exploration and drilling connections.
+- Added attributed 4K-class photographs, external real core references, a rotatable 3D conceptual petroleum system and 4K illustration export.
+- Added pore-volume exercise, worked seismic example, knowledge checks and regression tests.
+
+
 ## High-resolution and 3D visual atlas
 
 - Added three source-attributed 4K-class real rig photographs with responsive previews and original links.
