@@ -1,0 +1,8 @@
+date,activity,hours,drilled_ft,category
+2026-01-01,drilling,12,600,
+2026-01-01,npt,3,0,equipment
+2026-01-01,other,9,0,
+2026-01-02,drilling,10,400,
+2026-01-02,npt,2,0,waiting
+2026-01-02,npt,1,0,equipment
+2026-01-02,other,11,0,

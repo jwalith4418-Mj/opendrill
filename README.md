@@ -2,7 +2,7 @@
 
 An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
 
-**Status:** 0.3.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
+**Status:** 0.4.0 prototype. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
 ## Browser calculators
 
@@ -18,6 +18,10 @@ Python example:
 from opendrill import Component, summarize_bha
 print(summarize_bha([Component("Bit", 1, 8), Component("Collar", 30, 6.5, 2.5)]))
 ```
+
+## DDR and NPT dashboard (v0.4.0)
+
+[Open the dashboard](https://rajkumar0103.github.io/opendrill/ddr.html) or use the Python function `analyze_ddr_csv`. A fictional [example CSV](docs/sample-ddr.csv) contains two 24-hour days. The restricted unquoted CSV schema is `date,activity,hours,drilled_ft,category`. Activity must be drilling, npt or other. Footage is allowed only on drilling rows; category is required on NPT rows and blank otherwise. Dates are ISO YYYY-MM-DD, and summed daily hours must not exceed 24 (partial days allowed). Each row must represent nonoverlapping time; overlaps cannot be detected without timestamps. Weighted ROP = total drilled feet / drilling hours; unavailable if there are no drilling hours. NPT percentage = NPT hours / recorded hours × 100, not necessarily calendar time. Category totals summarize reported labels, not verified causes. The browser reads files locally; do not use confidential well data.
 
 ## Quick start
 
@@ -77,7 +81,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections, reproducible examples and i
 ## Roadmap
 
 - Add documented SI-unit interfaces and cross-checks.
-- Add synthetic daily drilling report analysis examples.
+- Refine the DDR schema and analysis after independent feedback.
 - Improve the educational BHA geometry model after independent feedback; avoid automatic equipment suitability claims.
 - Seek independent engineering review and real user feedback before expanding models.
 

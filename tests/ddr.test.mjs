@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {analyzeCSV,sampleCSV} from '../docs/ddr.mjs';
+const header='date,activity,hours,drilled_ft,category\n';
+test('totals',()=>{const t=analyzeCSV(sampleCSV).totals;assert.equal(t.hours,48);assert.equal(t.footage,1000);assert.equal(t.rop,1000/22);assert.equal(t.nptPercent,12.5);});
+test('categories',()=>assert.deepEqual(analyzeCSV(sampleCSV).categories,[{name:'equipment',hours:4},{name:'waiting',hours:2}]));
+test('partial and no ROP',()=>{const t=analyzeCSV(header+'2026-01-01,npt,2,0,waiting').totals;assert.equal(t.rop,null);assert.equal(t.nptPercent,100);});
+test('invalid rows',()=>{for(const row of ['2026-02-30,other,1,0,','2026-01-01,drilling,0,0,','2026-01-01,npt,1,1,x','2026-01-01,npt,1,0,','2026-01-01,other,1,0,x','2026-01-01,other,25,0,','2026-01-01,other,NaN,0,'])assert.throws(()=>analyzeCSV(header+row));});
+test('daily overflow',()=>assert.throws(()=>analyzeCSV(header+'2026-01-01,other,20,0,\n2026-01-01,npt,5,0,x')));
+test('empty',()=>assert.throws(()=>analyzeCSV(header)));
