@@ -1,5 +1,12 @@
 # Changelog
 
+## First rigsite learning experience
+
+- Reframed chapter 1 as a virtual first rigsite visit: seven equipment zones, 15 role entries, conceptual drilling cycle, shift example, and well lifecycle.
+- Added interactive site schematic, circulation animation and source-attributed visual resources.
+- Corrected the visual lesson regression test to preserve the original four chapter checks without rejecting future additions.
+
+
 ## Equipment learning expansion
 
 - Added 14 downhole tool and seven fishing equipment explanations, an interactive tubular geometry lab, worked examples and interview questions.

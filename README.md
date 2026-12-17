@@ -159,3 +159,7 @@ The academy maps its lessons and planned expansions to the IADC Drilling Manual,
 ### Equipment learning libraries
 
 Expanded chapters 7, 8 and 23 with an interactive pipe cross-section, original worked section-property examples, 14 downhole tool explanations and seven fishing equipment entries. Linked manufacturer resources are external; the attributed Commons photograph retains CC BY-SA 4.0. The learning material is conceptual, not an equipment-selection or operating procedure.
+
+### First rigsite visit
+
+The first academy chapter introduces drilling through a conceptual onshore rigsite tour with seven equipment areas, 15 role entries, a six-stage drilling overview, fictional shift arithmetic and a 12-stage well lifecycle. It includes attributed photography, a user-controlled circulation animation and external videos curated by Stanford Understand Energy. This is not an actual site layout, access plan, operational procedure or competency course.
